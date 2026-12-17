@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LayananRouteImport } from './routes/layanan'
+import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedBookingRouteImport } from './routes/_authenticated/booking'
+import { Route as AuthenticatedDasborRouteImport } from './routes/_authenticated/dasbor'
+import { Route as AuthenticatedHewanRouteImport } from './routes/_authenticated/hewan'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminKlienRouteImport } from './routes/_authenticated/admin/klien'
+import { Route as AuthenticatedAdminLayananRouteImport } from './routes/_authenticated/admin/layanan'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LayananRoute = LayananRouteImport.update({
+  id: '/layanan',
+  path: '/layanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasukRoute = MasukRouteImport.update({
+  id: '/masuk',
+  path: '/masuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBookingRoute = AuthenticatedBookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDasborRoute = AuthenticatedDasborRouteImport.update({
+  id: '/dasbor',
+  path: '/dasbor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHewanRoute = AuthenticatedHewanRouteImport.update({
+  id: '/hewan',
+  path: '/hewan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminKlienRoute = AuthenticatedAdminKlienRouteImport.update({
+  id: '/klien',
+  path: '/klien',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminLayananRoute =
+  AuthenticatedAdminLayananRouteImport.update({
+    id: '/layanan',
+    path: '/layanan',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/layanan': typeof LayananRoute
+  '/masuk': typeof MasukRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/booking': typeof AuthenticatedBookingRoute
+  '/dasbor': typeof AuthenticatedDasborRoute
+  '/hewan': typeof AuthenticatedHewanRoute
+  '/admin/klien': typeof AuthenticatedAdminKlienRoute
+  '/admin/layanan': typeof AuthenticatedAdminLayananRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/layanan': typeof LayananRoute
+  '/masuk': typeof MasukRoute
+  '/booking': typeof AuthenticatedBookingRoute
+  '/dasbor': typeof AuthenticatedDasborRoute
+  '/hewan': typeof AuthenticatedHewanRoute
+  '/admin/klien': typeof AuthenticatedAdminKlienRoute
+  '/admin/layanan': typeof AuthenticatedAdminLayananRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/layanan': typeof LayananRoute
+  '/masuk': typeof MasukRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/booking': typeof AuthenticatedBookingRoute
+  '/_authenticated/dasbor': typeof AuthenticatedDasborRoute
+  '/_authenticated/hewan': typeof AuthenticatedHewanRoute
+  '/_authenticated/admin/klien': typeof AuthenticatedAdminKlienRoute
+  '/_authenticated/admin/layanan': typeof AuthenticatedAdminLayananRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/layanan'
+    | '/masuk'
+    | '/admin'
+    | '/booking'
+    | '/dasbor'
+    | '/hewan'
+    | '/admin/klien'
+    | '/admin/layanan'
+    | '/api/auth/$'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/layanan'
+    | '/masuk'
+    | '/booking'
+    | '/dasbor'
+    | '/hewan'
+    | '/admin/klien'
+    | '/admin/layanan'
+    | '/api/auth/$'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/layanan'
+    | '/masuk'
+    | '/_authenticated/admin'
+    | '/_authenticated/booking'
+    | '/_authenticated/dasbor'
+    | '/_authenticated/hewan'
+    | '/_authenticated/admin/klien'
+    | '/_authenticated/admin/layanan'
+    | '/api/auth/$'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LayananRoute: typeof LayananRoute
+  MasukRoute: typeof MasukRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,127 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/layanan': {
+      id: '/layanan'
+      path: '/layanan'
+      fullPath: '/layanan'
+      preLoaderRoute: typeof LayananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masuk': {
+      id: '/masuk'
+      path: '/masuk'
+      fullPath: '/masuk'
+      preLoaderRoute: typeof MasukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/booking': {
+      id: '/_authenticated/booking'
+      path: '/booking'
+      fullPath: '/booking'
+      preLoaderRoute: typeof AuthenticatedBookingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dasbor': {
+      id: '/_authenticated/dasbor'
+      path: '/dasbor'
+      fullPath: '/dasbor'
+      preLoaderRoute: typeof AuthenticatedDasborRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hewan': {
+      id: '/_authenticated/hewan'
+      path: '/hewan'
+      fullPath: '/hewan'
+      preLoaderRoute: typeof AuthenticatedHewanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/klien': {
+      id: '/_authenticated/admin/klien'
+      path: '/klien'
+      fullPath: '/admin/klien'
+      preLoaderRoute: typeof AuthenticatedAdminKlienRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/layanan': {
+      id: '/_authenticated/admin/layanan'
+      path: '/layanan'
+      fullPath: '/admin/layanan'
+      preLoaderRoute: typeof AuthenticatedAdminLayananRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminKlienRoute: typeof AuthenticatedAdminKlienRoute
+  AuthenticatedAdminLayananRoute: typeof AuthenticatedAdminLayananRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminKlienRoute: AuthenticatedAdminKlienRoute,
+    AuthenticatedAdminLayananRoute: AuthenticatedAdminLayananRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedBookingRoute: typeof AuthenticatedBookingRoute
+  AuthenticatedDasborRoute: typeof AuthenticatedDasborRoute
+  AuthenticatedHewanRoute: typeof AuthenticatedHewanRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedBookingRoute: AuthenticatedBookingRoute,
+  AuthenticatedDasborRoute: AuthenticatedDasborRoute,
+  AuthenticatedHewanRoute: AuthenticatedHewanRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LayananRoute: LayananRoute,
+  MasukRoute: MasukRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

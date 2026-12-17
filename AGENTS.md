@@ -45,3 +45,11 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Sign-in is Lovable Auth (app accounts); data is Lovable Cloud. The root route loads `session` and `account` (role, contact) into route context; UI reads them from there so server and browser render the same.
+- Roles live in `public.user_roles` and are checked with `has_role`. Everyone signed in without the admin role is a client. Why: no self-granted roles.
+- All private reads and writes go through server functions in `src/lib/petcare.functions.ts` with `noStore` and `requireSupabaseAuth`; admin ones call `assertAdmin` first. Route guards only shape the UI.
+- Shared rules, labels, formatters and zod schemas live in `src/lib/petcare.ts` and are used by both forms and server functions. Booking rules are also enforced by a database trigger.
+- UI copy is Indonesian; route paths are Indonesian too (`/layanan`, `/hewan`, `/dasbor`, `/masuk`).
